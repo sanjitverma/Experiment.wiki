@@ -138,6 +138,92 @@ public class CustomTree {
         Node right = null;
     }
 }
+/*
+
+*/
+package com.company.coin;
+
+import java.util.Arrays;
+
+public class CoinProblem {
+
+    private static int [] value = new int[11];
+    private static int [] sum = new int[11];
+    private static boolean [] ready = new boolean[11];
+    private static int count = 0;
+    public static void main(String [] args){
+
+        /*int N  = 11;
+        int coins [] = new int[]{4,3,1};
+        int val[] = new int[N];
+        int first[] = new int[N];
+        val[0] = 0;
+        for(int i=1; i<N; i++){
+            val[i]  = Integer.MAX_VALUE;
+            for (int coin: coins) {
+                if(i-coin >=0 && val[i-coin]+1 < val[i]){
+                 val[i] = val[i-coin]+1;
+                 first[i] = coin;
+                }
+            }
+        }
+
+        Arrays.stream(val).forEach(a-> System.out.print(a + " "));
+        System.out.println("");
+        Arrays.stream(first).forEach( b-> System.out.print(b + " "));*/
+
+
+      /*  System.out.println(getminimumCount(10));
+        Arrays.stream(value).forEach(element-> System.out.print(element + " "));
+        for (boolean val: ready) {
+            System.out.print(val + " ");
+        }*/
+
+        System.out.println(getCount(4));
+        Arrays.stream(sum).forEach(element-> System.out.print(element + " "));
+    }
+
+    public static float getminimumCount(int x){
+
+        int [] coins = {4,1,3};
+        float count = Float.POSITIVE_INFINITY;
+        if (x<0)
+            return Float.POSITIVE_INFINITY;
+        if(x==0)
+            return 0;
+
+        if(ready[x] == true){
+            return value[x];
+        }
+
+        for (int coin : coins) {
+                count = Math.min(count, getminimumCount(x-coin)+1);
+        }
+        value[x] = (int) count;
+        ready[x] = true;
+        return count;
+
+    }
+
+    public static int getCount(int x) {
+        int[] coins = {4, 1, 3};
+        if (x >= 0) {
+            if (x == 0) {
+                return count++;
+            }
+            for (int coin : coins) {
+                getCount(x - coin);
+            }
+            sum[x] = count;
+        }
+        return count;
+    }
+}
+
+/*
+
+*/
+
 
 
 
