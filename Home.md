@@ -221,6 +221,57 @@ public class CoinProblem {
 }
 
 /*
+package com.company.nqueen;
+
+public class QueenProblem {
+
+
+    public static final int N = 4;
+    public static  int count = 0;
+    public static int []column = new int[4];
+    public static int []diagnol1 = new int[6];
+    public static int []diagnol2 = new int[6];
+    public static int[][] chess = new int[N][N];
+    public static void main(String[] args){
+
+        nQueen(0);
+        System.out.println(count);
+    }
+
+    public static void nQueen(int row){
+
+        if(row==N-1){
+            count++;
+            printMatrix(chess);
+        }else{
+            for (int i=0;i<N;i++){
+                if(column[i] == 1 || diagnol1[i+row]==1 || diagnol2[Math.abs(i-row)]==1)
+                    continue;
+                    column[i] = 1;
+                    diagnol1[i+row] = 1;
+                    diagnol2[Math.abs(i-row)] = 1;
+                    chess[row][i] = 1;
+                    nQueen(row+1);
+                    chess[row][i] = 0;
+                    column[i] = 0;
+                    diagnol1[i+row] = 0;
+                    diagnol2[Math.abs(i-row)] = 0;
+
+                }
+            }
+    }
+
+    static void printMatrix(int [][] arr){
+
+        for (int i=0;i<N;i++){
+            for (int j=0;j<N;j++){
+                System.out.print(arr[i][j] + " ");
+            }
+            System.out.println("");
+        }
+    }
+
+}
 
 */
 
